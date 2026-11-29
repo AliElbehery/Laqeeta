@@ -150,5 +150,9 @@ public class AdminEmployeeRowVm
 public class AdminEmployeesVm
 {
     public string? Search { get; set; }
+    public string? After { get; set; }
+    public string? Before { get; set; }
+    public string? NextCursor { get; set; }
+    public string? PreviousCursor { get; set; }
     public IReadOnlyList<AdminEmployeeRowVm> Employees { get; set; } = [];
 }
