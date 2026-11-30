@@ -81,8 +81,8 @@ public sealed class AdminRepository(AppDbContext db) : IAdminRepository
         };
     }
 
-    public async Task<IReadOnlyList<AdminEmployeeDto>> GetEmployeesAsync(
-        string? search, CancellationToken ct = default)
+    public async Task<(IReadOnlyList<AdminEmployeeDto> Employees, bool HasOppositePage)> GetEmployeesPageAsync(
+        string? search, AdminEmployeeCursor? cursor, bool backwards, int limit, CancellationToken ct = default)
     {
         var query = db.Users.AsNoTracking()
             .Where(x => x.Role == UserRole.Employee);
@@ -95,8 +95,13 @@ public sealed class AdminRepository(AppDbContext db) : IAdminRepository
                 || (x.Station != null && x.Station.StationName.Contains(term)));
         }
 
-        return await query
-            .OrderBy(x => x.FullName)
+        var pageQuery = cursor is { } boundary ? ApplyCursor(query, boundary, backwards) : query;
+        var ordered = backwards
+            ? pageQuery.OrderByDescending(x => x.FullName).ThenByDescending(x => x.UserId)
+            : pageQuery.OrderBy(x => x.FullName).ThenBy(x => x.UserId);
+
+        var employees = await ordered
+            .Take(limit)
             .Select(x => new AdminEmployeeDto(
                 x.UserId,
                 x.FullName,
@@ -107,7 +112,23 @@ public sealed class AdminRepository(AppDbContext db) : IAdminRepository
                 x.IsActive,
                 x.CreatedAt))
             .ToListAsync(ct);
+
+        if (cursor is null || employees.Count == 0)
+            return (employees, false);
+
+        // The first result in query order borders the opposite page, even when reading backwards.
+        var edge = new AdminEmployeeCursor(employees[0].FullName, employees[0].UserId);
+        var hasOppositePage = await ApplyCursor(query, edge, !backwards).AnyAsync(ct);
+        return (employees, hasOppositePage);
     }
+
+    private static IQueryable<User> ApplyCursor(
+        IQueryable<User> query, AdminEmployeeCursor cursor, bool backwards)
+        => backwards
+            ? query.Where(x => string.Compare(x.FullName, cursor.FullName) < 0 ||
+                (x.FullName == cursor.FullName && x.UserId < cursor.UserId))
+            : query.Where(x => string.Compare(x.FullName, cursor.FullName) > 0 ||
+                (x.FullName == cursor.FullName && x.UserId > cursor.UserId));
 
     public Task<User?> GetEmployeeForUpdateAsync(long employeeId, CancellationToken ct = default)
         => db.Users.FirstOrDefaultAsync(

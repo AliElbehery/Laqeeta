@@ -1,6 +1,9 @@
 @model AdminEmployeesVm
 @{
     ViewData["Title"] = "إدارة الموظفين";
+    var previousLabel = L.IsRtl ? "السابق" : "Previous";
+    var nextLabel = L.IsRtl ? "التالي" : "Next";
+    var paginationLabel = L.IsRtl ? "صفحات الموظفين" : "Employee pagination";
 }
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div><h1 class="h3 mb-1">إدارة الموظفين</h1><p class="text-muted mb-0">عرض حسابات موظفي المحطات والتحكم في حالة الحساب.</p></div>
@@ -33,7 +36,9 @@
                         <td><span class="badge @(employee.IsActive ? "bg-success" : "bg-secondary")">@(employee.IsActive ? "نشط" : "موقوف")</span></td>
                         <td>@employee.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd")</td>
                         <td class="text-end">
-                            <form method="post" asp-action="ToggleEmployeeActive" asp-route-id="@employee.UserId" onsubmit="return confirm('هل أنت متأكد من تغيير حالة حساب هذا الموظف؟');">
+                            <form method="post" asp-action="ToggleEmployeeActive" asp-route-id="@employee.UserId"
+                                  asp-route-search="@Model.Search" asp-route-after="@Model.After" asp-route-before="@Model.Before"
+                                  onsubmit="return confirm('هل أنت متأكد من تغيير حالة حساب هذا الموظف؟');">
                                 <button type="submit" class="btn btn-sm @(employee.IsActive ? "btn-outline-danger" : "btn-outline-success")">@(employee.IsActive ? "إيقاف الحساب" : "تفعيل الحساب")</button>
                             </form>
                         </td>
@@ -44,4 +49,24 @@
         </table>
     </div>
 </div>
+<nav class="d-flex justify-content-between gap-2 mt-3" aria-label="@paginationLabel">
+    @if (Model.PreviousCursor is { } previous)
+    {
+        <a class="btn btn-outline-primary" asp-action="Employees" asp-route-search="@Model.Search"
+           asp-route-before="@previous" rel="prev">@previousLabel</a>
+    }
+    else
+    {
+        <button type="button" class="btn btn-outline-secondary" disabled>@previousLabel</button>
+    }
+    @if (Model.NextCursor is { } next)
+    {
+        <a class="btn btn-outline-primary" asp-action="Employees" asp-route-search="@Model.Search"
+           asp-route-after="@next" rel="next">@nextLabel</a>
+    }
+    else
+    {
+        <button type="button" class="btn btn-outline-secondary" disabled>@nextLabel</button>
+    }
+</nav>
 <div class="mt-3"><a asp-action="Index" class="btn btn-link">← العودة إلى لوحة الإدارة</a></div>

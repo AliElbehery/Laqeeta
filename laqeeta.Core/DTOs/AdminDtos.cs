@@ -24,6 +24,13 @@ public sealed record AdminEmployeeDto(
     bool IsActive,
     DateTime CreatedAt);
 
+public readonly record struct AdminEmployeeCursor(string FullName, long UserId);
+
+public sealed record AdminEmployeePageDto(
+    IReadOnlyList<AdminEmployeeDto> Employees,
+    AdminEmployeeCursor? NextCursor,
+    AdminEmployeeCursor? PreviousCursor);
+
 public enum ToggleEmployeeResult
 {
     Updated,
