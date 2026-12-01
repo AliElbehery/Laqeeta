@@ -1,7 +1,7 @@
 @if (!ViewData.ModelState.IsValid)
 {
-    <div class="alert alert-danger">
-        <ul class="mb-0">
+    <div class="alert alert-danger border-0 shadow-sm mb-3" role="alert">
+        <ul class="mb-0 ps-3">
             @foreach (var entry in ViewData.ModelState.Where(kv => kv.Value is { Errors.Count: > 0 }))
             {
                 foreach (var e in entry.Value!.Errors)

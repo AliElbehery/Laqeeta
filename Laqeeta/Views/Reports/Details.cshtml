@@ -4,9 +4,16 @@
     ViewData["Title"] = $"{L["report.title"]} #{r.ReportId}";
     var visible = Model.Matches.Where(m => m.MatchStatus != MatchStatus.Rejected).ToList();
 }
-<a asp-action="Index" class="text-decoration-none">← @L["nav.myReports"]</a>
-<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 my-3">
-    <h1 class="h3 mb-0">@L.Of(r.Category) — @r.Color <span class="badge @Ui.BadgeClass(r.Status) fs-6 align-middle">@L.Of(r.Status)</span></h1>
+<a asp-action="Index" class="lq-back-link">← @L["nav.myReports"]</a>
+
+<div class="lq-page-header">
+    <div>
+        <div class="lq-eyebrow">@L["report.title"] #@r.ReportId</div>
+        <h1 class="h3 mb-0 d-flex flex-wrap align-items-center gap-2">
+            <span>@L.Of(r.Category) — @r.Color</span>
+            <span class="@Ui.BadgeClass(r.Status)">@L.Of(r.Status)</span>
+        </h1>
+    </div>
     @if (r.Status != LostReportStatus.Closed)
     {
         <form asp-action="Cancel" asp-route-id="@r.ReportId" method="post" onsubmit="return confirm('@L["report.cancelConfirm"]');">
@@ -15,64 +22,66 @@
     }
 </div>
 
-<div class="card shadow-sm mb-4"><div class="card-body">
-    <dl class="row mb-0">
+<div class="lq-card p-4 mb-4">
+    <dl class="row lq-dl mb-0">
         <dt class="col-sm-3">@L["report.line"]</dt><dd class="col-sm-9">@r.Line?.LineName</dd>
-        <dt class="col-sm-3">@L["report.lostDate"]</dt><dd class="col-sm-9">@r.LostDate.ToString("yyyy-MM-dd")@(r.ApproximateTime is { } t ? " · " + t.ToString("HH:mm") : "")</dd>
+        <dt class="col-sm-3">@L["report.lostDate"]</dt><dd class="col-sm-9 tabular-nums">@r.LostDate.ToString("yyyy-MM-dd")@(r.ApproximateTime is { } t ? " · " + t.ToString("HH:mm") : "")</dd>
         @if (!string.IsNullOrWhiteSpace(r.Direction)) { <dt class="col-sm-3">@L["report.direction"]</dt><dd class="col-sm-9">@r.Direction</dd> }
         <dt class="col-sm-3">@L["report.description"]</dt><dd class="col-sm-9">@r.Description</dd>
-        <dt class="col-sm-3">@L["report.contactPhone"]</dt><dd class="col-sm-9">@r.ContactPhone</dd>
-        <dt class="col-sm-3">@L["common.created"]</dt><dd class="col-sm-9">@L.Dt(r.CreatedAt)</dd>
+        <dt class="col-sm-3">@L["report.contactPhone"]</dt><dd class="col-sm-9 tabular-nums">@r.ContactPhone</dd>
+        <dt class="col-sm-3">@L["common.created"]</dt><dd class="col-sm-9 tabular-nums">@L.Dt(r.CreatedAt)</dd>
         @if (r.ClosureReason is { } cr) { <dt class="col-sm-3">@L["report.closureReason"]</dt><dd class="col-sm-9">@L.Of(cr)</dd> }
     </dl>
-</div></div>
+</div>
 
-<h2 class="h4">@L["match.title"]</h2>
+<h2 class="lq-section-title">@L["match.title"]</h2>
 @if (visible.Count == 0)
 {
-    <div class="alert alert-secondary">@L["match.none"]</div>
+    <div class="lq-empty-state">@L["match.none"]</div>
 }
 else
 {
     <div class="row g-3">
     @foreach (var m in visible)
     {
-        <div class="col-md-6"><div class="card h-100 shadow-sm"><div class="card-body">
-            <div class="d-flex justify-content-between mb-2">
-                <strong>@L.Of(m.Item.Category) — @m.Item.Color</strong>
-                <span class="badge @Ui.BadgeClass(m.MatchStatus)">@L.Of(m.MatchStatus)</span>
-            </div>
-            <p class="mb-2">@m.Item.Description</p>
-            <div class="small text-muted mb-2">📅 @L.Dt(m.Item.FoundAt) · 📍 @m.Item.CurrentStation?.StationName</div>
+        <div class="col-md-6">
+            <div class="lq-card h-100 p-4">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                    <strong>@L.Of(m.Item.Category) — @m.Item.Color</strong>
+                    <span class="@Ui.BadgeClass(m.MatchStatus)">@L.Of(m.MatchStatus)</span>
+                </div>
+                <p class="mb-2 small">@m.Item.Description</p>
+                <div class="small text-muted mb-3 tabular-nums">@L.Dt(m.Item.FoundAt) · @m.Item.CurrentStation?.StationName</div>
 
-            @if (m.MatchStatus == MatchStatus.Suggested)
-            {
-                <div class="alert alert-light border small mb-0">⏳ @L["match.waiting"]</div>
-            }
-            else if (m.MatchStatus == MatchStatus.Confirmed)
-            {
-                @if (Model.ClaimsByMatch.TryGetValue(m.MatchId, out var claim))
+                @if (m.MatchStatus == MatchStatus.Suggested)
                 {
-                    <div class="mb-2">@L["claim.status"]: <span class="badge @Ui.BadgeClass(claim.ClaimStatus)">@L.Of(claim.ClaimStatus)</span></div>
-                    @if (claim.ClaimStatus == ClaimStatus.Pending)
+                    <div class="lq-panel-muted small mb-0">@L["match.waiting"]</div>
+                }
+                else if (m.MatchStatus == MatchStatus.Confirmed)
+                {
+                    @if (Model.ClaimsByMatch.TryGetValue(m.MatchId, out var claim))
                     {
-                        <div class="small text-muted">@L["claim.pendingHint"]</div>
+                        <div class="mb-2 small">@L["claim.status"]: <span class="@Ui.BadgeClass(claim.ClaimStatus)">@L.Of(claim.ClaimStatus)</span></div>
+                        @if (claim.ClaimStatus == ClaimStatus.Pending)
+                        {
+                            <div class="small text-muted">@L["claim.pendingHint"]</div>
+                        }
+                        else if (claim.ClaimStatus == ClaimStatus.Verified)
+                        {
+                            <div class="alert alert-success small mb-0">@L["claim.collectHint"] <strong>@m.Item.CurrentStation?.StationName</strong></div>
+                        }
                     }
-                    else if (claim.ClaimStatus == ClaimStatus.Verified)
+                    else
                     {
-                        <div class="alert alert-success small mb-0">✅ @L["claim.collectHint"] <strong>@m.Item.CurrentStation?.StationName</strong></div>
+                        <div class="small text-muted mb-2">@L["claim.confirmedHint"]</div>
+                        <form asp-action="Claim" asp-route-id="@r.ReportId" method="post">
+                            <input type="hidden" name="matchId" value="@m.MatchId" />
+                            <button class="btn btn-success btn-sm">@L["claim.submit"]</button>
+                        </form>
                     }
                 }
-                else
-                {
-                    <div class="small text-muted mb-2">@L["claim.confirmedHint"]</div>
-                    <form asp-action="Claim" asp-route-id="@r.ReportId" method="post">
-                        <input type="hidden" name="matchId" value="@m.MatchId" />
-                        <button class="btn btn-success btn-sm">@L["claim.submit"]</button>
-                    </form>
-                }
-            }
-        </div></div></div>
+            </div>
+        </div>
     }
     </div>
 }

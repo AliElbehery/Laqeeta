@@ -2,14 +2,14 @@ namespace Laqeeta.Api.Web;
 
 public static class Ui
 {
-    /// <summary>Bootstrap colour class for any status enum.</summary>
+    /// <summary>Refined status badge classes for any status enum.</summary>
     public static string BadgeClass(Enum status) => status.ToString() switch
     {
-        "Open" or "InStorage" => "text-bg-primary",
-        "Matched" or "Pending" => "text-bg-warning",
-        "Suggested" or "Verified" => "text-bg-info",
-        "Confirmed" or "Returned" or "HandedOver" => "text-bg-success",
-        "Rejected" or "Disposed" => "text-bg-danger",
-        _ => "text-bg-secondary"
+        "Open" or "InStorage" => "lq-badge lq-badge-primary",
+        "Matched" or "Pending" => "lq-badge lq-badge-warning",
+        "Suggested" or "Verified" => "lq-badge lq-badge-info",
+        "Confirmed" or "Returned" or "HandedOver" => "lq-badge lq-badge-success",
+        "Rejected" or "Disposed" => "lq-badge lq-badge-danger",
+        _ => "lq-badge lq-badge-neutral"
     };
 }

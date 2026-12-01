@@ -1,16 +1,26 @@
 @model ReportsIndexVm
-@{ ViewData["Title"] = L["nav.myReports"]; }
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">@L["nav.myReports"]</h1>
+@{
+    ViewData["Title"] = L["nav.myReports"];
+    var hasCursor = Context.Request.Query.ContainsKey("cursor");
+}
+
+<div class="lq-page-header">
+    <div>
+        <div class="lq-eyebrow">@L["app.name"]</div>
+        <h1 class="h3 mb-0">@L["nav.myReports"]</h1>
+    </div>
     <a class="btn btn-primary" asp-action="Create">+ @L["nav.newReport"]</a>
 </div>
+
 @if (Model.Reports.Count == 0)
 {
-    <div class="card"><div class="card-body text-center text-muted py-5">
-        <div class="fs-1">📭</div>
-        <p>@L["report.empty"]</p>
-        <a class="btn btn-primary" asp-action="Create">@L["nav.newReport"]</a>
-    </div></div>
+    <div class="lq-empty-state">
+        <div class="lq-icon-box mx-auto mb-3" style="width: 48px; height: 48px;" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <p class="mb-3">@L["report.empty"]</p>
+        <a class="btn btn-primary px-4" asp-action="Create">@L["nav.newReport"]</a>
+    </div>
 }
 else
 {
@@ -18,24 +28,61 @@ else
     @foreach (var r in Model.Reports)
     {
         <div class="col-md-6 col-lg-4">
-            <a class="text-decoration-none text-reset" asp-action="Details" asp-route-id="@r.ReportId">
-            <div class="card h-100 shadow-sm card-hover"><div class="card-body">
-                <div class="d-flex justify-content-between mb-2">
-                    <strong>@L.Of(r.Category) — @r.Color</strong>
-                    <span class="badge @Ui.BadgeClass(r.Status)">@L.Of(r.Status)</span>
+            <a class="text-decoration-none text-reset d-block h-100" asp-action="Details" asp-route-id="@r.ReportId">
+                <div class="lq-card card-hover h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <strong class="fs-6">@L.Of(r.Category) — @r.Color</strong>
+                            <span class="@Ui.BadgeClass(r.Status)">@L.Of(r.Status)</span>
+                        </div>
+                        <p class="text-muted small mb-3">@r.Description</p>
+                    </div>
+                    <div class="small text-muted pt-2 border-top d-flex justify-content-between tabular-nums">
+                        <span>@r.Line?.LineName</span>
+                        <span>@r.LostDate.ToString("yyyy-MM-dd")</span>
+                    </div>
                 </div>
-                <p class="text-muted small mb-2">@r.Description</p>
-                <div class="small text-muted">🚇 @r.Line?.LineName · 📅 @r.LostDate.ToString("yyyy-MM-dd")</div>
-            </div></div></a>
+            </a>
         </div>
     }
     </div>
-    @if (Model.NextCursor is not null)
+    @if (hasCursor || Model.NextCursor is not null)
     {
-        <nav class="d-flex justify-content-end mt-4" aria-label="Reports pagination">
-            <a class="btn btn-outline-primary" asp-action="Index" asp-route-cursor="@Model.NextCursor">
-                التقارير التالية <span aria-hidden="true">→</span>
-            </a>
+        <nav class="lq-pagination-bar" aria-label="Reports pagination">
+            <div class="lq-page-meta">
+                <span>@string.Format(L["pagination.showing"], Model.Reports.Count)</span>
+                <span class="lq-page-pill">@L["pagination.perPage"]</span>
+            </div>
+            <div class="lq-pager">
+                @if (hasCursor)
+                {
+                    <a class="lq-page-btn" asp-action="Index">
+                        <svg class="lq-flip-rtl" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                        <span>@L["pagination.first"]</span>
+                    </a>
+                }
+                else
+                {
+                    <button type="button" class="lq-page-btn" disabled>
+                        <svg class="lq-flip-rtl" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                        <span>@L["admin.previous"]</span>
+                    </button>
+                }
+                @if (Model.NextCursor is not null)
+                {
+                    <a class="lq-page-btn" asp-action="Index" asp-route-cursor="@Model.NextCursor" rel="next">
+                        <span>@L["report.nextPage"]</span>
+                        <svg class="lq-flip-rtl" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                    </a>
+                }
+                else
+                {
+                    <button type="button" class="lq-page-btn" disabled>
+                        <span>@L["admin.next"]</span>
+                        <svg class="lq-flip-rtl" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                }
+            </div>
         </nav>
     }
 }

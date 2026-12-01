@@ -83,13 +83,13 @@ public class AdminController(IAdminService adminService) : AppController
         switch (result)
         {
             case ToggleEmployeeResult.CannotChangeOwnAccount:
-                Error("You cannot deactivate your own account.");
+                Error(L["msg.cannotChangeOwn"]);
                 break;
             case ToggleEmployeeResult.NotFound:
-                Error("Employee not found.");
+                Error(L["msg.employeeNotFound"]);
                 break;
             case ToggleEmployeeResult.Updated:
-                Success("Employee account status updated.");
+                Success(L["msg.employeeStatusUpdated"]);
                 break;
         }
 

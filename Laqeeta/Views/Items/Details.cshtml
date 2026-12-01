@@ -3,33 +3,61 @@
     ViewData["Title"] = $"{L["items.title"]} #{Model.ItemId}";
     var stations = (IEnumerable<StationDto>)ViewData["Stations"]!;
 }
-<a asp-action="Index" class="text-decoration-none">← @L["nav.items"]</a>
-<h1 class="h3 my-3">@L.Of(Model.Category) — @Model.Color <span class="badge @Ui.BadgeClass(Model.ItemStatus) fs-6 align-middle">@L.Of(Model.ItemStatus)</span></h1>
+<a asp-action="Index" class="lq-back-link">← @L["nav.items"]</a>
+
+<div class="lq-page-header">
+    <div>
+        <div class="lq-eyebrow">@L["items.title"] #@Model.ItemId</div>
+        <h1 class="h3 mb-0 d-flex flex-wrap align-items-center gap-2">
+            <span>@L.Of(Model.Category) — @Model.Color</span>
+            <span class="@Ui.BadgeClass(Model.ItemStatus)">@L.Of(Model.ItemStatus)</span>
+        </h1>
+    </div>
+</div>
+
 <div class="row g-4">
-    <div class="col-lg-7"><div class="card shadow-sm"><div class="card-body">
-        <dl class="row mb-0">
-            <dt class="col-sm-4">@L["items.publicDescription"]</dt><dd class="col-sm-8">@Model.Description</dd>
-            <dt class="col-sm-4">@L["items.privateDetails"]</dt><dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.PrivateIdentifyingDetails) ? "—" : Model.PrivateIdentifyingDetails)</dd>
-            <dt class="col-sm-4">@L["items.foundStation"]</dt><dd class="col-sm-8">@Model.FoundStation?.StationName</dd>
-            <dt class="col-sm-4">@L["items.currentStation"]</dt><dd class="col-sm-8">@Model.CurrentStation?.StationName</dd>
-            <dt class="col-sm-4">@L["items.foundAt"]</dt><dd class="col-sm-8">@L.Dt(Model.FoundAt)</dd>
-            <dt class="col-sm-4">@L["items.loggedAt"]</dt><dd class="col-sm-8">@L.Dt(Model.LoggedAt)</dd>
-            @if (Model.ReturnedAt is { } ra) { <dt class="col-sm-4">@L["items.returnedAt"]</dt><dd class="col-sm-8">@L.Dt(ra)</dd> }
-        </dl>
-    </div></div></div>
+    <div class="col-lg-7">
+        <div class="lq-card p-4 h-100">
+            <dl class="row lq-dl mb-0">
+                <dt class="col-sm-4">@L["items.publicDescription"]</dt><dd class="col-sm-8">@Model.Description</dd>
+                <dt class="col-sm-4">@L["items.privateDetails"]</dt>
+                <dd class="col-sm-8">
+                    @if (string.IsNullOrWhiteSpace(Model.PrivateIdentifyingDetails))
+                    {
+                        <span>—</span>
+                    }
+                    else
+                    {
+                        <div class="lq-private-box">@Model.PrivateIdentifyingDetails</div>
+                    }
+                </dd>
+                <dt class="col-sm-4">@L["items.foundStation"]</dt><dd class="col-sm-8">@Model.FoundStation?.StationName</dd>
+                <dt class="col-sm-4">@L["items.currentStation"]</dt><dd class="col-sm-8">@Model.CurrentStation?.StationName</dd>
+                <dt class="col-sm-4">@L["items.foundAt"]</dt><dd class="col-sm-8 tabular-nums">@L.Dt(Model.FoundAt)</dd>
+                <dt class="col-sm-4">@L["items.loggedAt"]</dt><dd class="col-sm-8 tabular-nums">@L.Dt(Model.LoggedAt)</dd>
+                @if (Model.ReturnedAt is { } ra) { <dt class="col-sm-4">@L["items.returnedAt"]</dt><dd class="col-sm-8 tabular-nums">@L.Dt(ra)</dd> }
+            </dl>
+        </div>
+    </div>
     @if (Model.ItemStatus == FoundItemStatus.InStorage)
     {
-        <div class="col-lg-5"><div class="card shadow-sm"><div class="card-body">
-            <h2 class="h5">@L["items.transfer"]</h2>
-            <form asp-action="Transfer" asp-route-id="@Model.ItemId" method="post">
-                <div class="mb-3">
-                    <label class="form-label">@L["items.toStation"]</label>
-                    <select name="ToStationId" class="form-select" required>
-                        @foreach (var s in stations) { <option value="@s.StationId">@s.StationName</option> }
-                    </select>
+        <div class="col-lg-5">
+            <div class="lq-card">
+                <div class="lq-card-header">
+                    <h2 class="h6 mb-0">@L["items.transfer"]</h2>
                 </div>
-                <button class="btn btn-outline-primary">@L["items.transfer"]</button>
-            </form>
-        </div></div></div>
+                <div class="card-body p-4">
+                    <form asp-action="Transfer" asp-route-id="@Model.ItemId" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">@L["items.toStation"]</label>
+                            <select name="ToStationId" class="form-select" required>
+                                @foreach (var s in stations) { <option value="@s.StationId">@s.StationName</option> }
+                            </select>
+                        </div>
+                        <button class="btn btn-outline-primary w-100">@L["items.transfer"]</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     }
 </div>

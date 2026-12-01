@@ -1,7 +1,13 @@
 @{ ViewData["Title"] = L["denied.title"]; }
-<div class="text-center py-5">
-    <div class="display-1">🚫</div>
-    <h1 class="h3">@L["denied.title"]</h1>
-    <p class="text-muted">@L["denied.text"]</p>
-    <a class="btn btn-primary" href="/">@L["common.home"]</a>
+<div class="row justify-content-center py-5">
+    <div class="col-md-6">
+        <div class="lq-card p-5 text-center">
+            <div class="lq-icon-box mx-auto mb-3" style="width: 52px; height: 52px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h1 class="h4 mb-2">@L["denied.title"]</h1>
+            <p class="text-muted mb-4">@L["denied.text"]</p>
+            <a class="btn btn-primary px-4" href="/">@L["common.home"]</a>
+        </div>
+    </div>
 </div>

@@ -4,43 +4,57 @@
     var unreadOnly = ViewData["UnreadOnly"] is true;
     var isEmp = User.IsInRole("Employee");
 }
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-    <h1 class="h3 mb-0">@L["nav.notifications"]</h1>
-    <div class="d-flex gap-2">
-        <a class="btn btn-sm @(unreadOnly ? "btn-outline-secondary" : "btn-secondary")" asp-action="Index">@L["common.all"]</a>
-        <a class="btn btn-sm @(unreadOnly ? "btn-secondary" : "btn-outline-secondary")" asp-action="Index" asp-route-unreadOnly="true">@L["notif.unread"]</a>
-        <form asp-action="MarkAllRead" method="post"><button class="btn btn-sm btn-outline-primary">@L["notif.markAll"]</button></form>
+<div class="lq-page-header">
+    <div>
+        <div class="lq-eyebrow">@L["app.name"]</div>
+        <h1 class="h3 mb-1">@L["nav.notifications"]</h1>
+        <p class="text-muted small mb-0">@L["notif.subtitle"]</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+        <a class="lq-filter-pill @(unreadOnly ? "" : "active")" asp-action="Index">@L["common.all"]</a>
+        <a class="lq-filter-pill @(unreadOnly ? "active" : "")" asp-action="Index" asp-route-unreadOnly="true">@L["notif.unread"]</a>
+        <form asp-action="MarkAllRead" method="post">
+            <button class="btn btn-sm btn-outline-primary">@L["notif.markAll"]</button>
+        </form>
     </div>
 </div>
+
 @if (Model.Count == 0)
 {
-    <div class="alert alert-secondary">@L["notif.empty"]</div>
+    <div class="lq-empty-state">@L["notif.empty"]</div>
 }
 else
 {
-    <div class="list-group shadow-sm">
-    @foreach (var n in Model)
-    {
-        <div class="list-group-item @(n.IsRead ? "" : "list-group-item-primary")">
-            <div class="d-flex justify-content-between flex-wrap gap-2">
-                <div>
-                    <span class="badge text-bg-secondary me-1">@L.Of(n.Type)</span>
-                    <strong>@L.Title(n)</strong>
-                    <div>@L.Body(n)</div>
-                    <div class="small text-muted">@L.Dt(n.CreatedAt)</div>
-                </div>
-                <div class="d-flex gap-2 align-items-start">
-                    @if (n.ReportId is { } rid && !isEmp)
-                    {
-                        <a class="btn btn-sm btn-outline-primary" asp-controller="Reports" asp-action="Details" asp-route-id="@rid">@L["notif.openReport"]</a>
-                    }
-                    @if (!n.IsRead)
-                    {
-                        <form asp-action="MarkRead" asp-route-id="@n.NotificationId" method="post"><button class="btn btn-sm btn-outline-secondary">@L["notif.markRead"]</button></form>
-                    }
+    <div class="lq-card overflow-hidden">
+        <div class="list-group list-group-flush" data-lq-paginate="10" data-lq-pager-target="alerts-pager">
+        @foreach (var n in Model)
+        {
+            <div class="list-group-item lq-notif-item @(n.IsRead ? "" : "lq-notif-unread")">
+                <div class="d-flex justify-content-between flex-wrap gap-3">
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span class="lq-badge lq-badge-neutral">@L.Of(n.Type)</span>
+                            <strong>@L.Title(n)</strong>
+                        </div>
+                        <div class="small mb-1">@L.Body(n)</div>
+                        <div class="small text-muted tabular-nums">@L.Dt(n.CreatedAt)</div>
+                    </div>
+                    <div class="d-flex gap-2 align-items-start">
+                        @if (n.ReportId is { } rid && !isEmp)
+                        {
+                            <a class="btn btn-sm btn-outline-primary" asp-controller="Reports" asp-action="Details" asp-route-id="@rid">@L["notif.openReport"]</a>
+                        }
+                        @if (!n.IsRead)
+                        {
+                            <form asp-action="MarkRead" asp-route-id="@n.NotificationId" method="post">
+                                <button class="btn btn-sm btn-outline-secondary">@L["notif.markRead"]</button>
+                            </form>
+                        }
+                    </div>
                 </div>
             </div>
+        }
         </div>
-    }
+        <div id="alerts-pager"></div>
     </div>
 }
