@@ -1,22 +1,61 @@
 @model StaffDashboardVm
 @{ ViewData["Title"] = L["nav.dashboard"]; }
-<h1 class="h3 mb-1">@L["nav.dashboard"]</h1>
-<p class="text-muted">📍 @L["staff.station"]: <strong>@Model.StationName</strong></p>
+
+<div class="lq-page-header">
+    <div>
+        <div class="lq-eyebrow">@L["staff.station"]: @Model.StationName</div>
+        <h1 class="h3 mb-1">@L["nav.dashboard"]</h1>
+        <p class="text-muted small mb-0">@L["staff.subtitle"]</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Items" asp-action="Create">+ @L["items.log"]</a>
+</div>
+
 <div class="row g-3 mb-4">
-    @foreach (var (label, value, ctl, extra) in new[] {
-        ("staff.inStorage", Model.ItemsInStorage, "Items", "primary"),
-        ("staff.suggested", Model.SuggestedMatches, "MatchReview", "info"),
-        ("staff.pending", Model.PendingClaims, "ClaimReview", "warning"),
-        ("staff.ready", Model.ReadyForHandOver, "ClaimReview", "success") })
+    @foreach (var (label, value, ctl, accent) in new[] {
+        ("staff.inStorage", Model.ItemsInStorage, "Items", ""),
+        ("staff.suggested", Model.SuggestedMatches, "MatchReview", "accent-info"),
+        ("staff.pending", Model.PendingClaims, "ClaimReview", "accent-warning"),
+        ("staff.ready", Model.ReadyForHandOver, "ClaimReview", "accent-success") })
     {
         <div class="col-6 col-lg-3">
-            <a class="text-decoration-none" asp-controller="@ctl" asp-action="Index">
-                <div class="card shadow-sm card-hover border-@extra"><div class="card-body text-center">
-                    <div class="display-5 fw-bold text-@extra">@value</div>
-                    <div class="text-muted">@L[label]</div>
-                </div></div>
+            <a class="text-decoration-none d-block h-100" asp-controller="@ctl" asp-action="Index">
+                <div class="lq-stat-card card-hover @accent">
+                    <div class="lq-stat-label">@L[label]</div>
+                    <div class="lq-stat-value">@value</div>
+                    <div class="lq-stat-meta"><span>@L["common.details"] →</span></div>
+                </div>
             </a>
         </div>
     }
 </div>
-<a class="btn btn-primary btn-lg" asp-controller="Items" asp-action="Create">+ @L["items.log"]</a>
+
+<h2 class="lq-section-title">@L["staff.quickActions"]</h2>
+<div class="row g-3">
+    <div class="col-md-4">
+        <a class="lq-card card-hover text-decoration-none d-block h-100 p-4" asp-controller="Items" asp-action="Create">
+            <div class="lq-icon-box mb-3" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <h3 class="h6 mb-1">@L["items.log"]</h3>
+            <p class="text-muted small mb-0">@L["items.heldHere"]</p>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="lq-card card-hover text-decoration-none d-block h-100 p-4" asp-controller="MatchReview" asp-action="Index">
+            <div class="lq-icon-box mb-3" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3 class="h6 mb-1">@L["nav.matches"]</h3>
+            <p class="text-muted small mb-0">@L["matches.subtitle"]</p>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="lq-card card-hover text-decoration-none d-block h-100 p-4" asp-controller="ClaimReview" asp-action="Index">
+            <div class="lq-icon-box mb-3" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3 class="h6 mb-1">@L["nav.claims"]</h3>
+            <p class="text-muted small mb-0">@L["claims.subtitle"]</p>
+        </a>
+    </div>
+</div>

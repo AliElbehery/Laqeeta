@@ -1,21 +1,76 @@
 @{ ViewData["Title"] = L["app.name"]; }
-<section class="hero text-center rounded-4 p-5 mb-4">
-    <h1 class="display-5 fw-bold">🚇 @L["home.title"]</h1>
-    <p class="lead mx-auto" style="max-width: 640px">@L["home.subtitle"]</p>
-    <div class="d-flex gap-2 justify-content-center flex-wrap mt-4">
-        <a class="btn btn-light btn-lg" asp-controller="Account" asp-action="Register">@L["home.start"]</a>
-        <a class="btn btn-outline-light btn-lg" asp-controller="Account" asp-action="Login">@L["auth.login"]</a>
+
+<section class="lq-hero text-center mb-4 mb-lg-5">
+    <div class="lq-hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M7 17l-2 4"/><path d="M17 17l2 4"/></svg>
+        <span>@L["home.eyebrow"]</span>
+    </div>
+    <h1 class="display-5 fw-bold mb-3 lq-display-title">@L["home.title"]</h1>
+    <p class="lead mx-auto lq-hero-sub mb-4">@L["home.subtitle"]</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a class="btn btn-gold btn-lg px-4" asp-controller="Account" asp-action="Register">@L["home.start"]</a>
+        <a class="btn btn-outline-light btn-lg px-4" asp-controller="Account" asp-action="Login">@L["auth.login"]</a>
     </div>
 </section>
-<div class="row g-3 text-center">
-    @foreach (var (icon, t, d) in new[] { ("📝", "home.step1.title", "home.step1.text"), ("🔎", "home.step2.title", "home.step2.text"), ("🤝", "home.step3.title", "home.step3.text") })
-    {
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm"><div class="card-body">
-                <div class="fs-1">@icon</div>
-                <h2 class="h5">@L[t]</h2>
-                <p class="text-muted mb-0">@L[d]</p>
-            </div></div>
+
+<div class="row g-3 g-lg-4 mb-4 mb-lg-5">
+    <div class="col-md-4">
+        <div class="lq-card h-100 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="lq-step-num">01</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </span>
+            </div>
+            <h2 class="h5 mb-2">@L["home.step1.title"]</h2>
+            <p class="text-muted small mb-0">@L["home.step1.text"]</p>
         </div>
-    }
+    </div>
+    <div class="col-md-4">
+        <div class="lq-card h-100 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="lq-step-num">02</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+            </div>
+            <h2 class="h5 mb-2">@L["home.step2.title"]</h2>
+            <p class="text-muted small mb-0">@L["home.step2.text"]</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="lq-card h-100 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="lq-step-num">03</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+            </div>
+            <h2 class="h5 mb-2">@L["home.step3.title"]</h2>
+            <p class="text-muted small mb-0">@L["home.step3.text"]</p>
+        </div>
+    </div>
+</div>
+
+<div class="lq-card p-4">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <h3 class="h6 mb-1">@L["home.trust1.title"]</h3>
+            <p class="text-muted small mb-0">@L["home.trust1.text"]</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="h6 mb-1">@L["home.trust2.title"]</h3>
+            <p class="text-muted small mb-0">@L["home.trust2.text"]</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="h6 mb-1">@L["home.trust3.title"]</h3>
+            <p class="text-muted small mb-0">@L["home.trust3.text"]</p>
+        </div>
+    </div>
+    <div class="lq-line-strip">
+        <span class="small text-muted fw-semibold">@L["home.linesTitle"]:</span>
+        <span class="lq-line-item"><span class="lq-line-dot l1"></span>@L["home.line1"]</span>
+        <span class="lq-line-item"><span class="lq-line-dot l2"></span>@L["home.line2"]</span>
+        <span class="lq-line-item"><span class="lq-line-dot l3"></span>@L["home.line3"]</span>
+    </div>
 </div>

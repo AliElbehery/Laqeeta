@@ -1,36 +1,141 @@
 @model AdminDashboardVm
 @{
-    ViewData["Title"] = "لوحة تحكم الإدارة";
+    ViewData["Title"] = L["admin.title"];
 }
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+<div class="lq-page-header">
     <div>
-        <h1 class="h3 mb-1">لوحة تحكم الإدارة</h1>
-        <p class="text-muted mb-0">نظرة عامة على عمليات لقيطة وإدارة المحطات والموظفين.</p>
+        <div class="lq-eyebrow">@L["app.name"] · @L["nav.adminDashboard"]</div>
+        <h1 class="h3 mb-1">@L["admin.title"]</h1>
+        <p class="text-muted small mb-0">@L["admin.subtitle"]</p>
     </div>
-    <div class="d-flex gap-2">
-        <a class="btn btn-primary" asp-controller="Employees" asp-action="Create">+ إضافة موظف</a>
-        <a class="btn btn-outline-primary" asp-action="Employees">إدارة الموظفين</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" asp-controller="Employees" asp-action="Create">+ @L["admin.addEmployee"]</a>
+        <a class="btn btn-outline-primary" asp-action="Employees">@L["admin.manageEmployees"]</a>
     </div>
 </div>
 
-<h2 class="h5 mb-3">إدارة المستخدمين والمحطات</h2>
+<h2 class="lq-section-title">@L["admin.sectionUsersStations"]</h2>
 <div class="row g-3 mb-4">
-    <div class="col-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-muted small">إجمالي الموظفين</div><div class="display-6 fw-bold">@Model.TotalEmployees</div><div class="small text-success">@Model.ActiveEmployees نشط</div><a asp-action="Employees" class="small">عرض الموظفين</a></div></div></div>
-    <div class="col-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-muted small">المستخدمون</div><div class="display-6 fw-bold">@Model.TotalPassengers</div><div class="small text-muted">حسابات الركاب</div></div></div></div>
-    <div class="col-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-muted small">المحطات</div><div class="display-6 fw-bold">@Model.TotalStations</div><div class="small text-muted">محطة مسجلة</div></div></div></div>
-    <div class="col-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-muted small">بلاغات الفقد</div><div class="display-6 fw-bold">@Model.TotalLostReports</div><div class="small text-warning">@Model.OpenLostReports بلاغ مفتوح</div></div></div></div>
+    <div class="col-6 col-xl-3">
+        <div class="lq-stat-card accent-gold">
+            <div class="lq-stat-top">
+                <span class="lq-stat-label">@L["admin.totalEmployees"]</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+            </div>
+            <div class="lq-stat-value">@Model.TotalEmployees</div>
+            <div class="lq-stat-meta">
+                <span class="text-success fw-medium">@Model.ActiveEmployees @L["admin.activeCount"]</span>
+                <a asp-action="Employees" class="text-decoration-none fw-medium">@L["admin.viewEmployees"]</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="lq-stat-card">
+            <div class="lq-stat-top">
+                <span class="lq-stat-label">@L["admin.passengers"]</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+            </div>
+            <div class="lq-stat-value">@Model.TotalPassengers</div>
+            <div class="lq-stat-meta"><span>@L["admin.passengersHint"]</span></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="lq-stat-card accent-info">
+            <div class="lq-stat-top">
+                <span class="lq-stat-label">@L["admin.stations"]</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M7 17l-2 4"/><path d="M17 17l2 4"/></svg>
+                </span>
+            </div>
+            <div class="lq-stat-value">@Model.TotalStations</div>
+            <div class="lq-stat-meta"><span>@L["admin.stationsHint"]</span></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="lq-stat-card accent-warning">
+            <div class="lq-stat-top">
+                <span class="lq-stat-label">@L["admin.lostReports"]</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+                </span>
+            </div>
+            <div class="lq-stat-value">@Model.TotalLostReports</div>
+            <div class="lq-stat-meta"><span class="fw-medium" style="color: var(--lq-warning-fg);">@Model.OpenLostReports @L["admin.openReports"]</span></div>
+        </div>
+    </div>
 </div>
 
-<h2 class="h5 mb-3">متابعة العمليات</h2>
+<h2 class="lq-section-title">@L["admin.sectionOperations"]</h2>
 <div class="row g-3 mb-4">
-    <div class="col-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-muted small">المعروضات المسجلة</div><div class="display-6 fw-bold">@Model.TotalFoundItems</div><div class="small text-muted">@Model.ItemsInStorage في المخزن</div></div></div></div>
-    <div class="col-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-muted small">مطالبات الملكية المعلقة</div><div class="display-6 fw-bold">@Model.PendingClaims</div><div class="small text-muted">تحتاج مراجعة موظف المحطة</div></div></div></div>
-    <div class="col-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-muted small">مطابقات مقترحة</div><div class="display-6 fw-bold">@Model.SuggestedMatches</div><div class="small text-muted">بانتظار مراجعة المحطة</div></div></div></div>
+    <div class="col-6 col-xl-4">
+        <div class="lq-stat-card accent-success">
+            <div class="lq-stat-top">
+                <span class="lq-stat-label">@L["admin.foundItems"]</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </span>
+            </div>
+            <div class="lq-stat-value">@Model.TotalFoundItems</div>
+            <div class="lq-stat-meta"><span>@Model.ItemsInStorage @L["admin.inStorageCount"]</span></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-4">
+        <div class="lq-stat-card accent-warning">
+            <div class="lq-stat-top">
+                <span class="lq-stat-label">@L["admin.pendingClaims"]</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+            </div>
+            <div class="lq-stat-value">@Model.PendingClaims</div>
+            <div class="lq-stat-meta"><span>@L["admin.pendingClaimsHint"]</span></div>
+        </div>
+    </div>
+    <div class="col-12 col-xl-4">
+        <div class="lq-stat-card accent-info">
+            <div class="lq-stat-top">
+                <span class="lq-stat-label">@L["admin.suggestedMatches"]</span>
+                <span class="lq-icon-box" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+            </div>
+            <div class="lq-stat-value">@Model.SuggestedMatches</div>
+            <div class="lq-stat-meta"><span>@L["admin.suggestedMatchesHint"]</span></div>
+        </div>
+    </div>
 </div>
 
-<h2 class="h5 mb-3">اختصارات الإدارة</h2>
+<h2 class="lq-section-title">@L["admin.sectionShortcuts"]</h2>
 <div class="row g-3">
-    <div class="col-md-4"><a class="card card-hover shadow-sm text-decoration-none h-100" asp-action="Employees"><div class="card-body"><div class="fs-3">👥</div><h3 class="h6 mt-2">إدارة الموظفين</h3><p class="text-muted small mb-0">عرض الموظفين والبحث عنهم وتفعيل أو إيقاف حساباتهم.</p></div></a></div>
-    <div class="col-md-4"><a class="card card-hover shadow-sm text-decoration-none h-100" asp-controller="Employees" asp-action="Create"><div class="card-body"><div class="fs-3">➕</div><h3 class="h6 mt-2">إضافة موظف</h3><p class="text-muted small mb-0">إنشاء حساب موظف وربطه بمحطة مترو.</p></div></a></div>
-    <div class="col-md-4"><div class="card shadow-sm h-100"><div class="card-body"><div class="fs-3">🔐</div><h3 class="h6 mt-2">صلاحيات الإدارة</h3><p class="text-muted small mb-0">الوصول إلى لوحة الإدارة وإدارة حسابات الموظفين. مراجعة البلاغات والمطابقات وتسليم المعروضات تتم من خلال موظفي المحطات.</p></div></div></div>
+    <div class="col-md-4">
+        <a class="lq-card card-hover text-decoration-none d-block h-100 p-4" asp-action="Employees">
+            <div class="lq-icon-box mb-3" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="h6 mb-1">@L["admin.manageEmployees"]</h3>
+            <p class="text-muted small mb-0">@L["admin.shortcutManageDesc"]</p>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="lq-card card-hover text-decoration-none d-block h-100 p-4" asp-controller="Employees" asp-action="Create">
+            <div class="lq-icon-box mb-3" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </div>
+            <h3 class="h6 mb-1">@L["admin.addEmployee"]</h3>
+            <p class="text-muted small mb-0">@L["admin.shortcutCreateDesc"]</p>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <div class="lq-card h-100 p-4">
+            <div class="lq-icon-box mb-3" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="h6 mb-1">@L["admin.scopeTitle"]</h3>
+            <p class="text-muted small mb-0">@L["admin.scopeDesc"]</p>
+        </div>
+    </div>
 </div>

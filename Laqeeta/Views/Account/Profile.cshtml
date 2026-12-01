@@ -2,26 +2,60 @@
 @{
     ViewData["Title"] = L["nav.profile"];
     var p = (UserDto)ViewData["Profile"]!;
+    var initial = string.IsNullOrWhiteSpace(p.FullName) ? "U" : p.FullName.Trim()[0].ToString().ToUpperInvariant();
 }
-<h1 class="h3 mb-4">@L["nav.profile"]</h1>
+<div class="lq-page-header">
+    <div>
+        <div class="lq-eyebrow">@L["app.name"]</div>
+        <h1 class="h3 mb-0">@L["nav.profile"]</h1>
+    </div>
+</div>
+
 <div class="row g-4">
-    <div class="col-md-6"><div class="card shadow-sm"><div class="card-body">
-        <dl class="row mb-0">
-            <dt class="col-sm-4">@L["auth.fullName"]</dt><dd class="col-sm-8">@p.FullName</dd>
-            <dt class="col-sm-4">@L["auth.username"]</dt><dd class="col-sm-8">@p.Username</dd>
-            <dt class="col-sm-4">@L["auth.email"]</dt><dd class="col-sm-8">@p.Email</dd>
-            <dt class="col-sm-4">@L["auth.phone"]</dt><dd class="col-sm-8">@p.Phone</dd>
-            <dt class="col-sm-4">@L["auth.role"]</dt><dd class="col-sm-8">@L.Of(p.Role)</dd>
-        </dl>
-    </div></div></div>
-    <div class="col-md-6"><div class="card shadow-sm"><div class="card-body">
-        <h2 class="h5">@L["auth.changePassword"]</h2>
-        <partial name="_Errors" />
-        <form method="post" asp-action="Profile">
-            <div class="mb-3"><label asp-for="CurrentPassword" class="form-label">@L["auth.currentPassword"]</label><input asp-for="CurrentPassword" class="form-control" autocomplete="current-password" /></div>
-            <div class="mb-3"><label asp-for="NewPassword" class="form-label">@L["auth.newPassword"]</label><input asp-for="NewPassword" class="form-control" autocomplete="new-password" /></div>
-            <div class="mb-3"><label asp-for="ConfirmNewPassword" class="form-label">@L["auth.confirmPassword"]</label><input asp-for="ConfirmNewPassword" class="form-control" autocomplete="new-password" /></div>
-            <button class="btn btn-primary">@L["common.save"]</button>
-        </form>
-    </div></div></div>
+    <div class="col-lg-6">
+        <div class="lq-card h-100">
+            <div class="lq-card-header d-flex align-items-center gap-3">
+                <span class="lq-avatar">@initial</span>
+                <div>
+                    <div class="fw-semibold">@p.FullName</div>
+                    <div class="small text-muted">@@@p.Username · @L.Of(p.Role)</div>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <h2 class="h6 text-muted mb-3">@L["profile.details"]</h2>
+                <dl class="row lq-dl mb-0">
+                    <dt class="col-sm-4">@L["auth.fullName"]</dt><dd class="col-sm-8">@p.FullName</dd>
+                    <dt class="col-sm-4">@L["auth.username"]</dt><dd class="col-sm-8">@@@p.Username</dd>
+                    <dt class="col-sm-4">@L["auth.email"]</dt><dd class="col-sm-8">@p.Email</dd>
+                    <dt class="col-sm-4">@L["auth.phone"]</dt><dd class="col-sm-8 tabular-nums">@p.Phone</dd>
+                    <dt class="col-sm-4">@L["auth.role"]</dt><dd class="col-sm-8"><span class="lq-badge lq-badge-neutral">@L.Of(p.Role)</span></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="lq-card h-100">
+            <div class="lq-card-header">
+                <h2 class="h6 mb-0">@L["auth.changePassword"]</h2>
+            </div>
+            <div class="card-body p-4">
+                <partial name="_Errors" />
+                <form method="post" asp-action="Profile">
+                    <div class="mb-3">
+                        <label asp-for="CurrentPassword" class="form-label">@L["auth.currentPassword"]</label>
+                        <input asp-for="CurrentPassword" class="form-control" autocomplete="current-password" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NewPassword" class="form-label">@L["auth.newPassword"]</label>
+                        <input asp-for="NewPassword" class="form-control" autocomplete="new-password" />
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="ConfirmNewPassword" class="form-label">@L["auth.confirmPassword"]</label>
+                        <input asp-for="ConfirmNewPassword" class="form-control" autocomplete="new-password" />
+                    </div>
+                    <button class="btn btn-primary px-4">@L["common.save"]</button>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
